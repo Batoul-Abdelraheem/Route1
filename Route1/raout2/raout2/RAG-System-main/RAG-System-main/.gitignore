@@ -1,0 +1,12 @@
+.env
+chroma_db/
+rag_public/chroma_db/
+rag_national/chroma_db/
+__pycache__/
+*.pyc
+venv/
+.venv/
+.DS_Store
+.env.bak
+models/
+logs/

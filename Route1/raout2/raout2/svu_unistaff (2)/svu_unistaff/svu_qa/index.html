@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دليل أعضاء هيئة التدريس</title>
+<style>
+  body { margin:0; font-family: Tahoma, Arial, sans-serif; background:#f6f2ee; color:#333; }
+  .top { background:#fff; padding:10px 20px; display:flex; justify-content:space-between; align-items:center; }
+  .top .btns span { border:1px solid #8a6a4a; padding:4px 12px; margin-left:8px; font-size:13px; border-radius:3px; }
+  .logo { font-weight:bold; color:#5a3d22; font-size:18px; }
+  nav { background:#7a5a3a; padding:12px 20px; }
+  nav a { color:#fff; margin-left:22px; font-size:14px; text-decoration:none; }
+  .hero { height:260px; background:linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.35)), #a08060; display:flex; align-items:center; justify-content:center; }
+  .hero h1 { color:#fff; background:rgba(120,120,120,.6); padding:16px 28px; border-radius:8px; font-size:20px; text-align:center; }
+  .box { max-width:760px; margin:24px auto; background:#fbf9f6; border:1px solid #ddd; border-radius:6px; padding:20px; }
+  .box h2 { color:#5a3d22; margin-top:0; }
+  .ask { display:flex; gap:8px; }
+  .ask input { flex:1; padding:12px; border:1px solid #bbb; border-radius:4px; font-size:15px; }
+  .ask button { background:#7a5a3a; color:#fff; border:0; padding:12px 22px; border-radius:4px; cursor:pointer; font-size:15px; }
+  .ans { margin-top:16px; padding:14px; background:#fff; border-right:4px solid #7a5a3a; border-radius:4px; display:none; white-space:pre-wrap; }
+</style>
+</head>
+<script>
+async function ask() {
+  const q = document.getElementById("q").value;
+  const box = document.getElementById("ans");
+  if (!q.trim()) return;
+  box.style.display = "block";
+  box.textContent = "جاري البحث...";
+  const res = await fetch("/ask", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({question: q})
+  });
+  const data = await res.json();
+  box.textContent = data.answer;
+}
+</script>
+<body>
+<div class="logo" style="display:flex;align-items:center;gap:10px"><img src="/logo.jpg" height="55"> جامعة جنوب الوادي الأهلية</div><div class="btns"><span>English</span><span>تواصل معنا</span></div></div>
+<nav><a href="#">الرئيسية</a><a href="#">عن الجامعة</a><a href="#">البرامج الأكاديمية</a><a href="#">هيئة التدريس</a></nav>
+<div class="hero"><h1>اسأل عن أعضاء هيئة التدريس وتخصصاتهم</h1></div>
+<div class="box">
+  <h2>اسأل سؤالك</h2>
+  <div class="ask">
+    <input id="q" placeholder="مثال: مين دكاترة قسم الحاسبات؟">
+    <button onclick="ask()">اسأل</button>
+  </div>
+  <div id="ans" class="ans"></div>
+</div>
+</body>
+</html>

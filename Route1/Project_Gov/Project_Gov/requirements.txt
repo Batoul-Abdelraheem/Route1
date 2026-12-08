@@ -1,0 +1,13 @@
+# ---- API (app.py, function.py, search.py) ----
+fastapi
+uvicorn
+pydantic
+pandas
+numpy
+scikit-learn            # TF-IDF vector fallback
+sentence-transformers   # multilingual-e5-small embeddings (downloads the model on first run)
+
+# ---- data team (build.py / scrape.py) ----
+requests
+beautifulsoup4
+pypdf

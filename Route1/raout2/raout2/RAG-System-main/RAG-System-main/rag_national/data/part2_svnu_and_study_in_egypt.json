@@ -1,0 +1,82 @@
+[
+  {
+    "college": "Faculty of Medicine and Surgery (SVNU)",
+    "application_method": "Register online through the approved Electronic Coordination Portal for National Universities, pass the medical examination and any required tests or interviews, and pay the prescribed tuition fees.",
+    "application_requirements": "Admission follows Supreme Council of National Universities rules: General Secondary Education Certificate (Science - Biology track) or an equivalent Arab or foreign certificate; meeting the annually announced minimum admission score; and passing the medical examination and any university-mandated tests or interviews.",
+    "university_type": "National",
+    "student_type": "International",
+    "question": "How do I apply to the Faculty of Medicine and Surgery (SVNU) as an international student?"
+  },
+  {
+    "college": "Faculty of Physical Therapy (SVNU)",
+    "application_method": "Apply according to the Supreme Council of National Universities and Ministry of Higher Education international student admission procedures.",
+    "application_requirements": "General Secondary Education Certificate (Science - Biology track) or equivalent; admission of international students follows Ministry of Higher Education rules via the General Administration for Admission and Grants of International Students. Transfers from equivalent physical therapy programs are permitted per Supreme Council of Universities rules and annual capacity, excluding students who completed four credit-hour semesters and exhausted failing attempts.",
+    "university_type": "National",
+    "student_type": "International",
+    "question": "How do I apply to the Faculty of Physical Therapy (SVNU) as an international student?"
+  },
+  {
+    "college": "Faculty of Pharmacy (SVNU)",
+    "application_method": "Application procedure not explicitly detailed on the source page; follow Supreme Council of Universities and Ministry of Higher Education international student guidelines.",
+    "application_requirements": "Applicants must meet all requirements set by the Supreme Council of Universities; international students are admitted per Ministry of Higher Education regulations. Transfers from equivalent pharmacy programs in Egyptian or foreign universities are permitted if admission requirements are met, with prior coursework credited per Faculty Council rules.",
+    "university_type": "National",
+    "student_type": "International",
+    "question": "How do I apply to the Faculty of Pharmacy (SVNU) as an international student?"
+  },
+  {
+    "college": "Faculty of Oral and Dental Medicine and Surgery (SVNU)",
+    "application_method": "Submit all required documents announced by the Education and Student Affairs Department and complete the designated enrollment forms after nomination via the Coordination Office or International Students Administration.",
+    "application_requirements": "General Secondary Education Certificate (Science track) or equivalent for Egyptian and international students nominated via the Coordination Office, International Students Administration, or approved transfers within faculty capacity; English proficiency certificate from an entity approved by the Faculty Council; full-time regular study only (no external enrollment); applicants permanently dismissed from another public or private university are ineligible.",
+    "university_type": "National",
+    "student_type": "International",
+    "question": "How do I apply to the Faculty of Oral and Dental Medicine and Surgery (SVNU) as an international student?"
+  },
+  {
+    "college": "Faculty of Computers and Artificial Intelligence (SVNU)",
+    "application_method": "Register online through the approved Electronic Coordination Portal for National Universities, complete the medical examination and any required tests or interviews, and pay the annually announced tuition fees.",
+    "application_requirements": "General Secondary Education Certificate (Science - Biology or Mathematics track), equivalent Arab or foreign certificate, Al-Azhar Secondary Certificate, or WE Applied Technology Schools certificate; meeting the annually announced minimum admission score; passing the medical examination and any required tests or interviews.",
+    "university_type": "National",
+    "student_type": "International",
+    "question": "How do I apply to the Faculty of Computers and Artificial Intelligence (SVNU) as an international student?"
+  },
+  {
+    "college": "Faculty of Engineering (SVNU)",
+    "application_method": "Register online through the approved Electronic Coordination Portal for National Universities, submit required data and original documents within deadlines, pass the medical examination and interviews, pay tuition fees, and complete final verification and registration.",
+    "application_requirements": "General Secondary Education Certificate (Science - Mathematics track), equivalent Arab or foreign certificate, or eligible technical/industrial institute diplomas per approved rules; meeting the annually announced minimum admission score; passing the medical examination and any personal interviews.",
+    "university_type": "National",
+    "student_type": "International",
+    "question": "How do I apply to the Faculty of Engineering (SVNU) as an international student?"
+  },
+  {
+    "college": "Faculty of Al-Alsun - English Language and Translation (SVNU)",
+    "application_method": "Register online through the approved Electronic Coordination Portal for National Universities, pass the medical examination, and pay the annually announced tuition fees.",
+    "application_requirements": "General Secondary Education Certificate, Al-Azhar Secondary Certificate, or an equivalent Arab or foreign certificate; meeting the annually announced minimum admission score; and passing the medical examination.",
+    "university_type": "National",
+    "student_type": "International",
+    "question": "How do I apply to the Faculty of Al-Alsun - English Language and Translation (SVNU) as an international student?"
+  },
+  {
+    "college": "Faculty of Al-Alsun - French Language and Translation (SVNU)",
+    "application_method": "Register online through the approved Electronic Coordination Portal for National Universities, pass the medical examination, and pay the annually announced tuition fees.",
+    "application_requirements": "General Secondary Education Certificate, Al-Azhar Secondary Certificate, or an equivalent Arab or foreign certificate; fulfilling Supreme Council of Universities and Faculty of Al-Alsun criteria; meeting the annually announced minimum admission score; and passing the medical examination.",
+    "university_type": "National",
+    "student_type": "International",
+    "question": "How do I apply to the Faculty of Al-Alsun - French Language and Translation (SVNU) as an international student?"
+  },
+  {
+    "college": "Faculty of Administrative and Financial Sciences (SVNU)",
+    "application_method": "Submit required admission documents directly as announced by the program administration (detailed online steps not listed on the source page).",
+    "application_requirements": "General Secondary Education Certificate (or equivalent) or Al-Azhar Secondary Certificate; graduates of commercial technical schools and institutes per Council of National Universities rules and capacity; meeting internal program criteria for the Arabic and English tracks; passing the medical examination; international and transfer students admitted per Council of National Universities rules.",
+    "university_type": "National",
+    "student_type": "International",
+    "question": "How do I apply to the Faculty of Administrative and Financial Sciences (SVNU) as an international student?"
+  },
+  {
+    "college": "Faculty of Nursing (SVNU)",
+    "application_method": "Application procedure not explicitly detailed on the source page; follow National University coordination and admission announcements.",
+    "application_requirements": "Four-level (eight-semester) Bachelor of Nursing Sciences program; specific admission criteria were not detailed on the source page beyond standard National University requirements.",
+    "university_type": "National",
+    "student_type": "International",
+    "question": "How do I apply to the Faculty of Nursing (SVNU) as an international student?"
+  }
+]

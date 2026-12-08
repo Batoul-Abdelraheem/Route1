@@ -1,0 +1,176 @@
+[
+  {
+    "question": "ازاي اقدم في كلية الطب جامعة جنوب الوادي الأهلية؟",
+    "expect": {
+      "college_contains": [
+        "medicine",
+        "الطب"
+      ],
+      "university_type": "National"
+    }
+  },
+  {
+    "question": "What are the admission requirements for Faculty of Engineering at SVU?",
+    "expect": {
+      "college_contains": [
+        "engineering",
+        "الهندسة"
+      ],
+      "university_type": "Public"
+    }
+  },
+  {
+    "question": "ايه الاوراق المطلوبة للطالب الوافد؟",
+    "expect": {
+      "student_type": "International"
+    }
+  },
+  {
+    "question": "كلية الحاسبات والذكاء الاصطناعي الأهلية شروط القبول",
+    "filters": {
+      "university_type": "National"
+    },
+    "expect": {
+      "college_contains": [
+        "computers",
+        "الحاسبات"
+      ]
+    }
+  },
+  {
+    "question": "ايه مصاريف جامعة القاهرة؟",
+    "out_of_scope": true
+  },
+  {
+    "question": "What is the weather in Qena today?",
+    "out_of_scope": true
+  },
+  {
+    "question": "عايز اقدم في كلية الهندسة الأهلية",
+    "expect": {
+      "college_contains": [
+        "الهندسة",
+        "engineering"
+      ],
+      "university_type": "National"
+    }
+  },
+  {
+    "question": "كلية التمريض الأهلية ايه شروط القبول؟",
+    "expect": {
+      "college_contains": [
+        "التمريض",
+        "nursing"
+      ],
+      "university_type": "National"
+    }
+  },
+  {
+    "question": "العلاج الطبيعي جامعة جنوب الوادي الأهلية",
+    "expect": {
+      "college_contains": [
+        "العلاج الطبيعي",
+        "physical therapy"
+      ]
+    }
+  },
+  {
+    "question": "Faculty of Arts at SVU admission for Egyptian students",
+    "expect": {
+      "college_contains": [
+        "arts",
+        "الآداب"
+      ],
+      "university_type": "Public"
+    }
+  },
+  {
+    "question": "Faculty of Oral and Dental Medicine SVU requirements",
+    "expect": {
+      "college_contains": [
+        "oral",
+        "الفم والأسنان"
+      ]
+    }
+  },
+  {
+    "question": "ايه شروط القبول في جامعة عين شمس؟",
+    "out_of_scope": true
+  },
+  {
+    "question": "How do I apply to Cairo University?",
+    "out_of_scope": true
+  },
+  {
+    "question": "ايه رسوم الجامعة الأمريكية؟",
+    "out_of_scope": true
+  },
+  {
+    "question": "who won the world cup",
+    "out_of_scope": true
+  },
+  {
+    "question": "اكتبلي كود بايثون لترتيب قائمة",
+    "out_of_scope": true
+  },
+  {
+    "question": "عايز ادرس حاجة في المجال الطبي",
+    "expect": {
+      "college_contains": [
+        "الطب",
+        "medicine",
+        "التمريض",
+        "nursing",
+        "الصيدلة",
+        "pharmacy",
+        "العلاج الطبيعي",
+        "physical therapy",
+        "الأسنان",
+        "dental"
+      ]
+    }
+  },
+  {
+    "question": "مصاريف الهندسه كام",
+    "expect": {
+      "college_contains": [
+        "الهندسة",
+        "engineering"
+      ]
+    }
+  },
+  {
+    "question": "how much does studying medicine cost for foreigners",
+    "expect": {
+      "college_contains": [
+        "الطب",
+        "medicine"
+      ],
+      "student_type": "International"
+    }
+  },
+  {
+    "question": "ايه الاوراق اللي هقدمها لو جايب مجموع كويس في الثانوية",
+    "expect": {
+      "student_type": "Regular"
+    }
+  },
+  {
+    "question": "ايه افضل مطعم في قنا",
+    "out_of_scope": true
+  },
+  {
+    "question": "ازاي اطبخ ارز",
+    "out_of_scope": true
+  },
+  {
+    "question": "ازاى اقدم فى الاهليه",
+    "expect": {
+      "university_type": "National"
+    }
+  },
+  {
+    "question": "ايه شروط القبول في جامعة دمنهور؟",
+    "out_of_scope": true
+  }
+]

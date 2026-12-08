@@ -1,0 +1,6 @@
+fastembed
+chromadb
+numpy
+fastapi
+uvicorn
+openai

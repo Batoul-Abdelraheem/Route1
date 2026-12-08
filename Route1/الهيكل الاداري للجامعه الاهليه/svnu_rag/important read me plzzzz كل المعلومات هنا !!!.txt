@@ -1,0 +1,40 @@
+*SVNU RAG API*
+
+
+*2. How to run*
+pip install -r requirements.txt
+uvicorn main:app --port 8000
+
+*3. Endpoint*
+POST http://127.0.0.1:8000/ask
+
+*4. Request*
+Send JSON with:
+- question (required)
+- k (optional, default 5)
+
+Example:
+{
+  "question": "مين رئيس الجامعه",
+  "k": 5
+}
+
+*5. Response*
+The answer is in the "answer" field:
+
+{
+  "answer": "رئيس جامعة جنوب الوادي الأهلية هو الأستاذ الدكتور عباس محمد محمد منصور."
+}
+
+*6. When there is no answer*
+{
+  "answer": "لا توجد معلومات كافية"
+}
+
+*7. API key*
+No .env file needed. The Gemini API key is already inside phase_4_answering.py. Don't share the ZIP publicly.
+
+*8. What it answers*
+الهيكل الاداري للجامعه الاهليه زي مين مديرين البرامج؟ مين رئيس او نائب رئيس الجامعه ؟ ايه نظام قبول كلية حاسبات؟ ادارات الكليات بشكل عام و شؤون الطلاب و انظمة دراسة الكليات
+
+*Note:* First run needs internet to download the e5 model (about 1.1 GB). After that it starts fast. You can test it from your browser at http://127.0.0.1:8000/docs

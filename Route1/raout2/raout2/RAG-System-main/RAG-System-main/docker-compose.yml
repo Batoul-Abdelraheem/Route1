@@ -1,0 +1,19 @@
+services:
+  rag:
+    build:
+      context: .
+      args:
+        # use requirements.txt for vector mode (needs ./models/multilingual-e5-base)
+        REQUIREMENTS: requirements-lite.txt
+        PORT: ${PORT:-8001}
+    env_file: .env
+    environment:
+      HOST: 0.0.0.0
+      AUTO_BUILD_INDEX: ${AUTO_BUILD_INDEX:-true}
+    ports:
+      - "${PORT:-8001}:${PORT:-8001}"
+    volumes:
+      - ./chroma_db:/app/chroma_db
+      - ./models:/app/models
+      - ./logs:/app/logs
+    restart: unless-stopped

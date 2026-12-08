@@ -1,0 +1,41 @@
+{
+  "pages_in": 0,
+  "page_chunks": 0,
+  "course_chunks": 1103,
+  "unique_ids": 1103,
+  "table_chunks": 0,
+  "avg_chunk_chars": 0,
+  "by_type": {
+    "courses": 1103
+  },
+  "by_program": {
+    "com": 32,
+    "msci": 88,
+    "med": 10,
+    "dent": 10,
+    "pharm": 10,
+    "ther": 12,
+    "nurs": 11,
+    "alsun-fr": 9,
+    "eng": 40,
+    "q-education": 110,
+    "q-engineering": 82,
+    "q-science": 233,
+    "q-specific-education": 74,
+    "q-computers-and-information": 20,
+    "q-mass-communication": 33,
+    "q-dentistry": 12,
+    "q-veterinary-medicine": 20,
+    "q-nursing": 10,
+    "q-medicine": 10,
+    "q-pharmacy": 20,
+    "q-law": 20,
+    "q-inst-nursing": 4,
+    "q-archaeology": 58,
+    "q-physical-therapy": 15,
+    "q-health-technical-institute": 24,
+    "q-arts": 110,
+    "q-commerce": 14,
+    "q-agriculture": 12
+  }
+}

@@ -1,0 +1,10 @@
+pandas
+numpy
+requests
+beautifulsoup4
+torch
+sentence-transformers
+rank_bm25
+fastapi
+uvicorn
+pydantic>=2

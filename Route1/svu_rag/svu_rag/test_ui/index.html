@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const saved = localStorage.getItem("svu-rag-color-scheme");
+      if (saved === "light" || saved === "dark") {
+        document.querySelector('meta[name="color-scheme"]').content = saved;
+        document.documentElement.dataset.theme = saved;
+      }
+    } catch {}
+  </script>
+  <title>SVU &amp; SVNU RAG — واجهة اختبار النظام</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="brand">
+        <h1>واجهة اختبار نظام القبول (SVU &amp; SVNU RAG)</h1>
+        <p class="subtitle">اختبار مباشر لـ Endpoints الـ API وعرض الإجابة والمصادر والـ JSON الخام بدل Curl</p>
+      </div>
+
+      <div class="header-actions">
+        <div class="theme-control" role="group" aria-label="المظهر">
+          <button type="button" id="theme-toggle" class="btn btn-ghost" aria-pressed="false" title="تبديل المظهر الفاتح/الداكن">
+            <span class="theme-icon" aria-hidden="true">◐</span>
+            <span id="theme-label">تلقائي</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <section class="status-card" aria-labelledby="connection-heading">
+      <div class="status-row">
+        <div class="status-indicator-group">
+          <h2 id="connection-heading" class="visually-hidden">حالة الاتصال بالسيرفر</h2>
+          <span id="health-badge" class="badge badge-pending" role="status" aria-live="polite">
+            <span class="badge-dot" aria-hidden="true"></span>
+            <span id="health-text">جاري فحص السيرفر...</span>
+          </span>
+          <span id="health-meta" class="meta-inline"></span>
+        </div>
+
+        <div class="server-url-group">
+          <label for="api-base-url" class="inline-label">عنوان السيرفر:</label>
+          <input
+            type="url"
+            id="api-base-url"
+            name="api_base_url"
+            value="http://127.0.0.1:8000"
+            dir="ltr"
+            autocorrect="off"
+            autocapitalize="none"
+            spellcheck="false"
+          >
+          <button type="button" id="check-health-btn" class="btn btn-secondary">فحص الاتصال</button>
+        </div>
+      </div>
+    </section>
+
+    <main class="workspace-grid">
+      <section class="panel-card query-panel" aria-labelledby="query-form-heading">
+        <h2 id="query-form-heading">إرسال استعلام للاختبار</h2>
+
+        <search>
+          <form id="rag-form" aria-labelledby="query-form-heading" novalidate>
+            <fieldset class="mode-fieldset">
+              <legend>نوع الطلب (Endpoint)</legend>
+              <div class="radio-group">
+                <label class="radio-card" for="mode-ask">
+                  <input type="radio" id="mode-ask" name="endpoint_mode" value="ask" checked>
+                  <span class="radio-title"><code>POST /ask</code> — إجابة كاملة</span>
+                  <span class="radio-desc">استرجاع + توليد الإجابة عبر Gemini</span>
+                </label>
+
+                <label class="radio-card" for="mode-retrieve">
+                  <input type="radio" id="mode-retrieve" name="endpoint_mode" value="retrieve">
+                  <span class="radio-title"><code>POST /retrieve</code> — استرجاع فقط</span>
+                  <span class="radio-desc">عرض الـ Chunks المطابقة بدون Gemini</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <div class="form-group">
+              <label for="question-input">
+                السؤال (عربي أو إنجليزي) <span aria-hidden="true">*</span>
+              </label>
+              <textarea
+                id="question-input"
+                name="question"
+                rows="4"
+                dir="auto"
+                required
+                aria-describedby="question-help question-error"
+                placeholder="مثال: ازاي اقدم في كلية الطب جامعة جنوب الوادي الأهلية كطالب وافد؟"
+              ></textarea>
+              <span id="question-help" class="hint">اضغط <kbd dir="ltr">Ctrl + Enter</kbd> للإرسال السريع.</span>
+              <span id="question-error" class="field-error" role="alert" hidden></span>
+            </div>
+
+            <div class="samples-block">
+              <span class="samples-label">أمثلة سريعة للتجربة:</span>
+              <div class="samples-list">
+                <button type="button" class="chip-btn" data-sample="ازاي اقدم في كلية الطب جامعة جنوب الوادي الأهلية كطالب وافد؟">طب الأهلية (وافد)</button>
+                <button type="button" class="chip-btn" data-sample="كيف يقدم الطالب المصري في كلية الهندسة؟">هندسة الحكومية (مصري)</button>
+                <button type="button" class="chip-btn" data-sample="How do I apply to Faculty of Engineering (SVU) as a regular student?">SVU Engineering (EN)</button>
+                <button type="button" class="chip-btn" data-sample="ما هي عاصمة فرنسا؟">سؤال خارج النطاق</button>
+              </div>
+            </div>
+
+            <details class="advanced-options">
+              <summary>خيارات متقدمة وفلاتر الاختبار (اختياري)</summary>
+              <div class="advanced-grid">
+                <div class="form-group">
+                  <label for="university-type">نوع الجامعة (<code>university_type</code>)</label>
+                  <select id="university-type" name="university_type">
+                    <option value="">الكل (بدون فلتر)</option>
+                    <option value="National">الأهلية (National)</option>
+                    <option value="Public">الحكومية (Public)</option>
+                    <option value="Public / National">مشترك (Public / National)</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="student-type">نوع الطالب (<code>student_type</code>)</label>
+                  <select id="student-type" name="student_type">
+                    <option value="">الكل (بدون فلتر)</option>
+                    <option value="Regular">مصري / انتظام (Regular)</option>
+                    <option value="International">وافد (International)</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="top-k">عدد النتائج (<code>top_k</code>)</label>
+                  <input
+                    type="number"
+                    id="top-k"
+                    name="top_k"
+                    min="1"
+                    max="20"
+                    step="1"
+                    dir="ltr"
+                    placeholder="6 (الافتراضي)"
+                  >
+                </div>
+
+                <div class="form-group">
+                  <label for="min-similarity">حد التشابه (<code>min_similarity</code>)</label>
+                  <input
+                    type="number"
+                    id="min-similarity"
+                    name="min_similarity"
+                    min="0"
+                    max="1"
+                    step="0.01"
+                    dir="ltr"
+                    placeholder="0.69 (الافتراضي)"
+                  >
+                </div>
+
+                <div class="form-group full-span" id="api-key-group">
+                  <label for="gemini-key">مفتاح <code>X-Gemini-API-Key</code> مخصص (اختياري)</label>
+                  <div class="password-row">
+                    <input
+                      type="password"
+                      id="gemini-key"
+                      name="gemini_api_key"
+                      dir="ltr"
+                      autocomplete="off"
+                      autocorrect="off"
+                      autocapitalize="none"
+                      spellcheck="false"
+                      aria-describedby="gemini-key-help"
+                      placeholder="اتركه فارغاً لاستخدام المفتاح الموجود في .env"
+                    >
+                    <button
+                      type="button"
+                      id="toggle-key-visibility"
+                      class="btn btn-ghost"
+                      aria-pressed="false"
+                      aria-label="إظهار المفتاح"
+                    >إظهار</button>
+                  </div>
+                  <span id="gemini-key-help" class="hint">يُرسل في الهيدر <code>X-Gemini-API-Key</code> فقط عند كتابته هنا.</span>
+                </div>
+              </div>
+            </details>
+
+            <div class="form-actions">
+              <button type="submit" id="submit-btn" class="btn btn-primary">
+                <span id="submit-btn-text">إرسال الطلب</span>
+              </button>
+              <button type="button" id="clear-btn" class="btn btn-ghost">مسح</button>
+            </div>
+          </form>
+        </search>
+      </section>
+
+      <section class="panel-card response-panel" aria-labelledby="response-heading">
+        <div class="response-header">
+          <h2 id="response-heading">نتيجة الاستجابة</h2>
+          <div id="response-metrics" class="metrics-bar" aria-live="polite">
+            <span class="metric-placeholder">أرسل سؤالاً لعرض الرد هنا</span>
+          </div>
+        </div>
+
+        <div class="tabs-container">
+          <div class="tablist" role="tablist" aria-label="طرق عرض النتيجة">
+            <button type="button" role="tab" id="tab-formatted" aria-selected="true" tabindex="0">الإجابة والمصادر</button>
+            <button type="button" role="tab" id="tab-json" aria-selected="false" tabindex="-1">الـ JSON الخام</button>
+            <button type="button" role="tab" id="tab-curl" aria-selected="false" tabindex="-1">أمر Curl</button>
+            <button type="button" role="tab" id="tab-stats" aria-selected="false" tabindex="-1">إحصائيات الفهرس</button>
+          </div>
+
+          <div class="tabpanel" id="panel-formatted" role="tabpanel" aria-labelledby="tab-formatted" tabindex="0">
+            <div class="tabpanel-inner" id="formatted-output">
+              <div class="empty-state">
+                <p>اكتب سؤالك في الجانب واضغط <strong>إرسال الطلب</strong> لرؤية الإجابة، درجة التشابه، والمصادر المسترجعة.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="tabpanel" id="panel-json" role="tabpanel" aria-labelledby="tab-json" hidden>
+            <div class="tabpanel-inner">
+              <div class="code-toolbar">
+                <span class="code-label">JSON Response</span>
+                <button type="button" id="copy-json-btn" class="btn btn-secondary btn-sm" disabled>نسخ JSON</button>
+              </div>
+              <pre id="raw-json-output" class="code-block" dir="ltr"><code>// لم يتم إرسال طلب بعد</code></pre>
+            </div>
+          </div>
+
+          <div class="tabpanel" id="panel-curl" role="tabpanel" aria-labelledby="tab-curl" hidden>
+            <div class="tabpanel-inner">
+              <div class="code-toolbar">
+                <span class="code-label">Equivalent Curl Command</span>
+                <button type="button" id="copy-curl-btn" class="btn btn-secondary btn-sm" disabled>نسخ الأمر</button>
+              </div>
+              <pre id="curl-output" class="code-block" dir="ltr"><code># سيظهر أمر curl المكافئ هنا بعد إرسال الطلب</code></pre>
+            </div>
+          </div>
+
+          <div class="tabpanel" id="panel-stats" role="tabpanel" aria-labelledby="tab-stats" hidden>
+            <div class="tabpanel-inner">
+              <div class="code-toolbar">
+                <span class="code-label">GET /stats</span>
+                <button type="button" id="refresh-stats-btn" class="btn btn-secondary btn-sm">تحديث الإحصائيات</button>
+              </div>
+              <div id="stats-output" class="stats-output">
+                <p class="hint">اضغط «تحديث الإحصائيات» أو افتح هذا التبويب لجلب إحصائيات ChromaDB.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
